@@ -47,3 +47,13 @@ __pycache__/
 !/release/clean-v1/NOTICE
 !/release/clean-v1/NVIDIA-LICENSE.txt
 !/release/clean-v1/Gemma-Terms.txt
+
+
+# Keep local agent instructions and authentication files out of all subdirectories.
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+[Cc][Ll][Aa][Uu][Dd][Ee].[Mm][Dd]
+.claude/
+.codex/
+.agents/
+auth.json
+credentials.json
