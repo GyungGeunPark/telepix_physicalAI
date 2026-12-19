@@ -1,0 +1,18 @@
+TelePIX assembly and inspection · Clean release v1
+
+The en-models.tar and ko-models.tar bundles contain modified, task-specific
+training outputs. They include learned action heads and LoRA adapter parameters
+for π0.5 and GR00T N1.7. The underlying third-party model weights are excluded.
+
+π0.5 · lerobot/pi05_base · 22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+The Gemma Terms of Use in Gemma-Terms.txt apply to use and distribution of
+the Gemma-derived components. Section 3.2 and the Gemma Prohibited Use Policy
+are binding conditions for use and redistribution of those components.
+https://gemma.ai/resources/prohibited-use/
+
+GR00T N1.7 · nvidia/GR00T-N1.7-3B
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+
+Built on NVIDIA Cosmos
+See NVIDIA-LICENSE.txt for the terms applicable to the NVIDIA components.

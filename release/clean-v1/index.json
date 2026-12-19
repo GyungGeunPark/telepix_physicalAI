@@ -1,0 +1,32 @@
+{
+  "en-data.tar": {
+    "files": 305,
+    "sha256": "e364212ef3a155d1f1ada08345293d6674380c8130c5fb9129d6a3f9c4c55491",
+    "size": 1244733440
+  },
+  "en-models.tar": {
+    "files": 95,
+    "sha256": "6b90df008df1dde13bed3fb7a39b87e122e416dd758e38c79b19c1dccf8f4e50",
+    "size": 12963840
+  },
+  "en-video.tar": {
+    "files": 385,
+    "sha256": "02e531b0694f3b48a704ec34754f45fcc200b31f58e3c4df1a2c76cbc5853dae",
+    "size": 429158400
+  },
+  "ko-data.tar": {
+    "files": 305,
+    "sha256": "4f8d78fe01ac10dde70aff3c5f38bb1be3e06f10ed54e204a9ee1f7722a776cb",
+    "size": 1244733440
+  },
+  "ko-models.tar": {
+    "files": 95,
+    "sha256": "d4a7dd03396ab6adcaf7ed328f59b05b9b1e6f761dd95d0dc6c3323e84ed5616",
+    "size": 12963840
+  },
+  "ko-video.tar": {
+    "files": 385,
+    "sha256": "ec75873aec6917c67b1986b79518b175e3d146085a31e719e093b19d71e5c4e6",
+    "size": 429158400
+  }
+}

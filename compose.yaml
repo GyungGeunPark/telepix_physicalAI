@@ -1,0 +1,24 @@
+# Docker-only interface preview. The full GPU lab uses compose.gpu.yaml instead.
+name: telepix-preview
+services:
+  preview:
+    image: python:3.12-slim
+    working_dir: /lab
+    command: ["python", "-IBS", "tools/preview.py", "--host", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:${TELEPIX_PORT:-8770}:8770"
+    read_only: true
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./static:/lab/static:ro
+      - ./lab_core:/lab/lab_core:ro
+      - ./tools/preview.py:/lab/tools/preview.py:ro
+      - ./README.md:/lab/README.md:ro
+      - ./docs:/lab/docs:ro
+    healthcheck:
+      test: ["CMD", "python", "-IBS", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8770/lab', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3

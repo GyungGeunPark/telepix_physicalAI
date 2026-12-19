@@ -1,0 +1,53 @@
+# A privately supplied runtime image is required. Never replace an existing ust.
+name: telepix-gpu
+services:
+  lab:
+    container_name: ust
+    image: ${TELEPIX_GPU_IMAGE:-telepix-runtime:inspection5}
+    pull_policy: never
+    platform: linux/amd64
+    user: isaaclab
+    init: true
+    working_dir: /workspace/isaaclab/ust_ws/telepix
+    network_mode: host
+    ipc: host
+    gpus: all
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: all
+      ACCEPT_EULA: "${ACCEPT_EULA:-}"
+      PRIVACY_CONSENT: "${PRIVACY_CONSENT:-}"
+      FIVE_RENDERERS: "${FIVE_RENDERERS:-3}"
+    entrypoint: ["bash", "tools/start_lab.sh"]
+    command: ["-m", "lab_core.server", "--host", "127.0.0.1", "--port", "${TELEPIX_PORT:-8770}"]
+    # The Kit simulator is started on demand. The persistent service is the lab.
+    healthcheck:
+      test: ["CMD", "/workspace/isaaclab/ust_ws/.venvs/lerobot/bin/python", "-IBS", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:${TELEPIX_PORT:-8770}/lab', timeout=3).close()"]
+      interval: 20s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    volumes:
+      - ./README.md:/workspace/isaaclab/ust_ws/telepix/README.md:ro
+      - ./docs:/workspace/isaaclab/ust_ws/telepix/docs:ro
+      - ./src:/workspace/isaaclab/ust_ws/telepix/src:ro
+      - ./static:/workspace/isaaclab/ust_ws/telepix/static:ro
+      - ./bench_gr:/workspace/isaaclab/ust_ws/telepix/bench_gr:ro
+      - ./inspection5:/workspace/isaaclab/ust_ws/telepix/inspection5:ro
+      - ./lab_core:/workspace/isaaclab/ust_ws/telepix/lab_core:ro
+      - ./lab_eval:/workspace/isaaclab/ust_ws/telepix/lab_eval:ro
+      - ./release:/workspace/isaaclab/ust_ws/telepix/release:ro
+      - ./tools:/workspace/isaaclab/ust_ws/telepix/tools:ro
+      - ./tests:/workspace/isaaclab/ust_ws/telepix/tests:ro
+      - runs:/workspace/isaaclab/ust_ws/telepix/runs
+      - reports:/workspace/isaaclab/ust_ws/telepix/reports
+      - type: bind
+        source: ${TELEPIX_MODELS:-./models}
+        target: /workspace/isaaclab/ust_ws/3humanoid/UBTech_walker_S2/models
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  runs:
+  reports:
