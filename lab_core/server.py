@@ -45,6 +45,14 @@ def replay_path(run, relative):
 class Handler(StaticHandler):
     reports = frozenset("reports/" + name for name in PAIRED)
 
+    def handle_request(self, fn):
+        # Bind local actions and data reads to a single, unambiguous loopback Host.
+        hosts = self.headers.get_all("Host", [])
+        if len(hosts) != 1 or not re.fullmatch(r"(?:127[.]0[.]0[.]1|localhost)(?::[0-9]{1,5})?", hosts[0]):
+            self.json_response(403, {"error": "로컬 실험실 주소를 사용하세요."}, self.command == "HEAD")
+            return
+        return super().handle_request(fn)
+
     def api_get(self, path, head):
         if selection := EVAL_API.fullmatch(path):
             self.json_response(200, evaluation.status(RUNS, selection[1]), head)
@@ -82,8 +90,6 @@ class Handler(StaticHandler):
 
     def _collection_key(self):
         from lab_core.manual_agent import codex_available, valid_api_key
-        if not re.fullmatch(r"(?:127[.]0[.]0[.]1|localhost)(?::[0-9]{1,5})?", self.headers.get("Host", "")):
-            raise RequestError("로컬 실험실에서만 인증할 수 있습니다.", 403)
         method = self.headers.get_all("X-Telepix-Planner", [])
         headers = self.headers.get_all("Authorization", [])
         if method == ["codex"] and not headers:

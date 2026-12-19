@@ -134,6 +134,11 @@ class Routes(unittest.TestCase):
                      "/reader/ko5/GUIDE.md", "/docs/hard5/GUIDE.md", "/docs/hard5/MANUAL.md", "/docs/ko5/GUIDE.md"):
             self.assertEqual(self.request(path)[0], 404, path)
 
+    def test_only_loopback_hosts(self):
+        for url, method in (("/lab", "GET"), ("/api/inspection/ko/manual", "GET"),
+                            ("/api/lab/eval/inspection5_en", "POST")):
+            self.assertEqual(self.request(url, method, {"Host":"untrusted.example"})[0], 403)
+
     def test_collect_needs_one_local_auth_method(self):
         path = "/api/inspection/ko/manual"
         key = "sk-" + "x"*21

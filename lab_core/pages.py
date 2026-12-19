@@ -25,6 +25,14 @@ def lab_language(query):
 class StaticHandler(BaseHTTPRequestHandler):
     reports = frozenset()
 
+    def end_headers(self):
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy",
+                         "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; "
+                         "script-src 'self'; connect-src 'self'; form-action 'self'")
+        super().end_headers()
+
     def json_response(self, status, value, head=False):
         data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode()
         self.send_response(status)

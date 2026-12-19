@@ -87,7 +87,7 @@ class AgentAuthentication(unittest.TestCase):
             agent.ask_api(self.state, self.key)
         self.assertNotIn(self.key, str(e.exception))
 
-    def test_header_choice_and_local_only(self):
+    def test_header_choice(self):
         for value in ['', 'Bearer ', 'Bearer abc', 'Bearer ' + 'a'*513]:
             self.headers['Authorization'] = value
             with self.assertRaises(RequestError):
@@ -102,11 +102,6 @@ class AgentAuthentication(unittest.TestCase):
         with patch.object(agent, 'codex_available', return_value=True):
             self.assertIsNone(self.handler._collection_key())
         with patch.object(agent, 'codex_available', return_value=False), self.assertRaises(RequestError):
-            self.handler._collection_key()
-        del self.headers['X-Telepix-Planner']
-        self.headers['Authorization'] = 'Bearer ' + self.key
-        self.headers.replace_header('Host', 'untrusted.example')
-        with self.assertRaises(RequestError):
             self.handler._collection_key()
 
     def test_only_private_pipe_receives_key(self):
